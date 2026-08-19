@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#353537">
+    <title>Wallet</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #353537;
+        font-family: "Google Sans", "Product Sans", Roboto, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        background: #353537;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        overflow-x: hidden;
+      }
+
+      button { font: inherit; }
+
+      .wallet {
+        container-type: inline-size;
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        min-height: 240cqw;
+        overflow: hidden;
+        background:
+          linear-gradient(to bottom, transparent 89%, rgba(18, 19, 22, .52) 100%),
+          #353537;
+        color: #f4f4f7;
+      }
+
+      .topbar {
+        position: relative;
+        height: 15.1cqw;
+      }
+
+      .wallet-mark {
+        position: absolute;
+        top: 4.25cqw;
+        left: 6.4cqw;
+        width: 7.15cqw;
+        height: 6.25cqw;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wallet-mark img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 .25cqw .45cqw rgba(0, 0, 0, .16));
+      }
+
+      .avatar {
+        position: absolute;
+        top: 2.05cqw;
+        right: 4.75cqw;
+        display: grid;
+        width: 10.5cqw;
+        height: 10.5cqw;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(#e74638 0 24%, #4285f4 24% 48%, #1da55b 48% 72%, #f5ba18 72% 88%, #e74638 88%);
+        box-shadow: 0 .3cqw .9cqw rgba(0, 0, 0, .24);
+      }
+
+      .avatar::before {
+        content: "";
+        position: absolute;
+        inset: .65cqw;
+        border-radius: inherit;
+        background: #0c4d79;
+        border: .45cqw solid #4588df;
+      }
+
+      .avatar span {
+        position: relative;
+        z-index: 1;
+        font-size: 5cqw;
+        font-weight: 400;
+      }
+
+      .payment-area {
+        position: relative;
+        height: 54.9cqw;
+      }
+
+      .back-card {
+        position: absolute;
+        top: 8.1cqw;
+        left: 84.6cqw;
+        width: 14.5cqw;
+        height: 42.5cqw;
+        border-radius: 2.7cqw;
+        background: #121214;
+        box-shadow: 0 .8cqw 2cqw rgba(0, 0, 0, .2);
+      }
+
+      .back-card::before {
+        content: "CARD";
+        position: absolute;
+        top: 4.6cqw;
+        left: 3cqw;
+        color: #aaaab0;
+        font-size: 1.25cqw;
+        font-weight: 700;
+        letter-spacing: .05cqw;
+      }
+
+      .back-card::after {
+        content: "";
+        position: absolute;
+        right: 1.9cqw;
+        bottom: 5.1cqw;
+        width: 6.9cqw;
+        height: 6.9cqw;
+        border-radius: 50%;
+        background: #bb8126;
+      }
+
+      .bank-card {
+        position: absolute;
+        z-index: 2;
+        top: 4.1cqw;
+        left: 10cqw;
+        width: 80cqw;
+        height: 50.6cqw;
+        overflow: hidden;
+        border: .12cqw solid rgba(15, 18, 22, .18);
+        border-radius: 2.85cqw;
+        background:
+          repeating-radial-gradient(ellipse 50% 72% at 50% 24%, transparent 0 1.26cqw, rgba(76, 83, 90, .43) 1.36cqw 1.57cqw),
+          linear-gradient(135deg, #d6d9db 0%, #aeb3b6 48%, #c8ccce 100%);
+        box-shadow: 0 1.6cqw 3.4cqw rgba(0, 0, 0, .34), inset 0 .2cqw .2cqw rgba(255, 255, 255, .45);
+      }
+
+      .bank-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, rgba(255,255,255,.35), transparent 38%, rgba(255,255,255,.1) 70%, transparent);
+        pointer-events: none;
+      }
+
+      .tangerine-logo {
+        position: absolute;
+        z-index: 1;
+        top: 3.4cqw;
+        left: 3.75cqw;
+        width: 39cqw;
+        height: auto;
+        filter: grayscale(1) brightness(3.25) drop-shadow(0 .18cqw .18cqw rgba(0,0,0,.2));
+      }
+
+      .bank-subtitle {
+        position: absolute;
+        top: 11cqw;
+        left: 21cqw;
+        z-index: 1;
+        color: #666b6e;
+        font-size: 1.85cqw;
+        font-weight: 500;
+      }
+
+      .last-four {
+        position: absolute;
+        left: 6.1cqw;
+        bottom: 6.6cqw;
+        color: #24282b;
+        font-size: 3.55cqw;
+        font-weight: 600;
+        letter-spacing: -.15cqw;
+      }
+
+      .interac {
+        position: absolute;
+        right: 3cqw;
+        bottom: 3cqw;
+        width: 12cqw;
+        height: 11.8cqw;
+        overflow: hidden;
+        border: .35cqw solid #f7f7f7;
+        border-radius: .9cqw;
+        background: #777c80;
+        box-shadow: 0 0 0 .18cqw #596064;
+      }
+
+      .interac img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .68;
+        filter: grayscale(1) invert(1);
+      }
+
+      .tap-prompt {
+        display: flex;
+        height: 10.2cqw;
+        align-items: center;
+        justify-content: center;
+        gap: 2.2cqw;
+        margin-top: .3cqw;
+        font-size: 3.35cqw;
+        font-weight: 700;
+      }
+
+      .contactless {
+        width: 5.1cqw;
+        height: 5.1cqw;
+        object-fit: contain;
+        filter: invert(45%) sepia(93%) saturate(3078%) hue-rotate(207deg) brightness(99%) contrast(92%);
+      }
+
+      .watch-banner {
+        position: relative;
+        width: calc(100% - 7.75cqw);
+        height: 35.8cqw;
+        margin: 5.9cqw auto 0;
+        border-radius: 7cqw;
+        background: #202023;
+      }
+
+      .watch-copy {
+        position: absolute;
+        top: 8.65cqw;
+        left: 6.1cqw;
+        width: 51cqw;
+      }
+
+      .watch-title {
+        margin: 0;
+        font-size: 4cqw;
+        font-weight: 700;
+        line-height: 1.34;
+        letter-spacing: -.06cqw;
+      }
+
+      .watch-link {
+        display: block;
+        margin-top: 4cqw;
+        color: #367cf3;
+        font-size: 3.05cqw;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .close {
+        position: absolute;
+        top: 2.75cqw;
+        right: 3.9cqw;
+        width: 3.2cqw;
+        height: 3.2cqw;
+      }
+
+      .close::before,
+      .close::after {
+        content: "";
+        position: absolute;
+        top: 1.4cqw;
+        left: 0;
+        width: 3.2cqw;
+        height: .35cqw;
+        border-radius: 1cqw;
+        background: #f5f5f7;
+      }
+
+      .close::before { transform: rotate(45deg); }
+      .close::after { transform: rotate(-45deg); }
+
+      .watch-art {
+        position: absolute;
+        top: 5.9cqw;
+        right: 6.25cqw;
+        width: 23.75cqw;
+        height: 23.75cqw;
+        overflow: hidden;
+        border-radius: 5.3cqw;
+        background:
+          radial-gradient(circle at 61% 47%, #08090a 0 32%, transparent 33%),
+          conic-gradient(from 205deg at 30% 46%, #386dd2, #5a95fa 25%, #244d9c 25% 40%, #626773 41% 60%, #4681e8 61% 76%, #2f63bc 77%);
+      }
+
+      .watch-art::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: 7.7cqw;
+        left: 10.8cqw;
+        width: 9.8cqw;
+        height: 7.1cqw;
+        border-radius: .7cqw;
+        background: #ffc414;
+        box-shadow: 0 .55cqw 1cqw rgba(0,0,0,.3);
+        transform: rotate(-13deg);
+      }
+
+      .watch-art::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        top: 9.25cqw;
+        left: 12.5cqw;
+        width: 1.5cqw;
+        height: 1.35cqw;
+        border-radius: .25cqw;
+        background: #fff;
+        transform: rotate(-13deg);
+        box-shadow: 5.8cqw 3.2cqw 0 -.42cqw #fc7922;
+      }
+
+      .passes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2cqw;
+        width: calc(100% - 7.75cqw);
+        margin: 9cqw auto 0;
+      }
+
+      .pass {
+        position: relative;
+        overflow: hidden;
+        border: 0;
+        border-radius: 6cqw;
+        box-shadow: 0 .4cqw 1.2cqw rgba(0, 0, 0, .08);
+      }
+
+      .tfc-pass {
+        width: 100%;
+        height: 28.25cqw;
+        padding: 0;
+        color: #fff;
+        text-align: left;
+        cursor: pointer;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(255,255,255,.17), transparent 30%),
+          linear-gradient(145deg, #bf1e2e, #8b0d19 72%);
+      }
+
+      .tfc-pass::after {
+        content: "";
+        position: absolute;
+        right: -8cqw;
+        bottom: -13cqw;
+        width: 37cqw;
+        height: 37cqw;
+        border: .35cqw solid rgba(255,255,255,.1);
+        border-radius: 50%;
+        box-shadow: 0 0 0 4cqw rgba(255,255,255,.035), 0 0 0 8cqw rgba(255,255,255,.025);
+      }
+
+      .tfc-mini-logo {
+        position: absolute;
+        z-index: 1;
+        top: 6.2cqw;
+        left: 3.6cqw;
+        display: grid;
+        width: 13.5cqw;
+        height: 15.5cqw;
+        place-items: center;
+      }
+
+      .tfc-mini-logo img {
+        width: 10.2cqw;
+        height: 13cqw;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+
+      .tfc-mini-copy {
+        position: absolute;
+        z-index: 1;
+        top: 5.8cqw;
+        left: 18cqw;
+        right: 2.5cqw;
+        line-height: 1.3;
+      }
+
+      .tfc-mini-copy strong,
+      .tfc-mini-copy span,
+      .tfc-mini-copy small { display: block; }
+
+      .tfc-mini-copy strong { font-size: 3.25cqw; }
+      .tfc-mini-copy span { margin-top: .8cqw; font-size: 2.8cqw; font-weight: 650; }
+      .tfc-mini-copy small { margin-top: .45cqw; font-size: 2.35cqw; opacity: .86; }
+
+      .admit {
+        height: 28.25cqw;
+        background: #595f7b;
+      }
+
+      .left-column > .pass + .pass { margin-top: 2cqw; }
+
+      .admit-logo {
+        position: absolute;
+        top: 8cqw;
+        left: 4cqw;
+        display: grid;
+        width: 12cqw;
+        height: 12cqw;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        color: #545a73;
+        font-family: Arial, sans-serif;
+        font-size: 5cqw;
+      }
+
+      .admit-copy {
+        position: absolute;
+        top: 7.8cqw;
+        left: 18cqw;
+        right: 2cqw;
+        font-size: 3cqw;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+
+      .admit-copy strong { display: block; font-size: 3.25cqw; }
+      .admit-copy b { display: block; font-size: 3.1cqw; }
+      .admit-copy span { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+      .clipper {
+        height: 58.5cqw;
+        background: linear-gradient(155deg, #046a95 0%, #00638f 48%, #006b98 100%);
+      }
+
+      .clipper-card {
+        position: absolute;
+        top: 4.8cqw;
+        left: 8cqw;
+        width: 29cqw;
+        height: 18.2cqw;
+        overflow: hidden;
+        border: .12cqw solid rgba(255,255,255,.48);
+        border-radius: 1cqw;
+        background: linear-gradient(#07336a 0 55%, #064a88 55%);
+      }
+
+      .clipper-card::after {
+        content: "";
+        position: absolute;
+        top: 10.3cqw;
+        left: 0;
+        width: 100%;
+        height: .7cqw;
+        background: rgba(0,0,0,.22);
+      }
+
+      .clipper-logo {
+        position: absolute;
+        z-index: 1;
+        top: 5.2cqw;
+        left: 7cqw;
+        width: 15cqw;
+        height: 8cqw;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+
+      .clipper-name {
+        position: absolute;
+        top: .5cqw;
+        left: 1.2cqw;
+        font-family: Arial, sans-serif;
+        font-size: 2.65cqw;
+        font-weight: 900;
+        letter-spacing: -.16cqw;
+      }
+
+      .clipper-name small {
+        position: absolute;
+        left: 19.8cqw;
+        top: .55cqw;
+        font-size: 1.45cqw;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .ship {
+        position: absolute;
+        top: 5.6cqw;
+        left: 9.4cqw;
+        width: 10.5cqw;
+        height: 10.5cqw;
+      }
+
+      .ship i {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 2cqw solid transparent;
+        border-right: 2cqw solid transparent;
+        border-bottom: 2.8cqw solid #fff;
+      }
+
+      .ship i:nth-child(1) { top: 0; left: .65cqw; }
+      .ship i:nth-child(2) { top: 0; left: 5.2cqw; }
+      .ship i:nth-child(3) { top: 3.1cqw; left: 0; }
+      .ship i:nth-child(4) { top: 3.1cqw; left: 4.6cqw; }
+      .ship i:nth-child(5) {
+        top: 6cqw;
+        left: 2cqw;
+        border-left-width: 4.1cqw;
+        border-right-width: 4.1cqw;
+        border-bottom-width: 4.1cqw;
+        transform: rotate(180deg);
+      }
+
+      .balance {
+        position: absolute;
+        top: 24.8cqw;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 2.8cqw;
+        line-height: 1.18;
+      }
+
+      .balance strong {
+        display: block;
+        margin-top: 1cqw;
+        font-size: 5.55cqw;
+        font-weight: 400;
+        letter-spacing: -.14cqw;
+      }
+
+      .add-funds {
+        position: absolute;
+        right: 4cqw;
+        bottom: 5cqw;
+        left: 4cqw;
+        display: grid;
+        height: 13.5cqw;
+        place-items: center;
+        border: .3cqw solid rgba(255,255,255,.8);
+        border-radius: 7cqw;
+        color: #fff;
+        font-size: 6.2cqw;
+        font-weight: 300;
+      }
+
+      .cathay {
+        height: 28.4cqw;
+        margin-top: 2cqw;
+        background: linear-gradient(150deg, #419a9b, #3a9696);
+      }
+
+      .cathay-logo {
+        position: absolute;
+        top: 7.7cqw;
+        left: 4cqw;
+        display: grid;
+        width: 12cqw;
+        height: 12cqw;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .cathay-logo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .cathay-copy {
+        position: absolute;
+        top: 8.2cqw;
+        left: 18cqw;
+        white-space: nowrap;
+        font-size: 3cqw;
+        line-height: 1.55;
+      }
+
+      .cathay-copy strong { display: block; font-size: 3.3cqw; }
+
+      .bottom-actions {
+        display: flex;
+        width: 45cqw;
+        height: 13.8cqw;
+        margin: 5cqw auto 0;
+        overflow: hidden;
+        border-radius: 7cqw;
+        background: #232326;
+        box-shadow: 0 .8cqw 2.1cqw rgba(0,0,0,.16);
+      }
+
+      .bottom-actions button {
+        border: 0;
+        background: transparent;
+        color: #367cf3;
+        font-weight: 600;
+      }
+
+      .view-more {
+        width: 31cqw;
+        border-right: .45cqw solid #2d2d30 !important;
+        font-size: 3.5cqw;
+      }
+
+      .add {
+        width: 14cqw;
+        font-size: 6.4cqw;
+        font-weight: 300 !important;
+      }
+
+      /* Expanded event ticket */
+      [hidden] { display: none !important; }
+
+      .ticket-screen {
+        container-type: inline-size;
+        width: 100%;
+        max-width: 800px;
+        min-height: 100vh;
+        padding-bottom: 9cqw;
+        color: #f5f5f7;
+        background: #353537;
+      }
+
+      .ticket-toolbar {
+        display: flex;
+        height: 17cqw;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4.6cqw 0 3.4cqw;
+      }
+
+      .ticket-carousel {
+        display: flex;
+        width: 100%;
+        gap: 3cqw;
+        padding: 1.5cqw 5.5cqw 5cqw;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scroll-padding-inline: 5.5cqw;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+      }
+
+      .ticket-carousel::-webkit-scrollbar { display: none; }
+
+      .icon-button {
+        display: grid;
+        width: 11cqw;
+        height: 11cqw;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        color: #f5f5f7;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .icon-button:active { background: rgba(255,255,255,.1); }
+      .icon-button svg { width: 6.5cqw; height: 6.5cqw; fill: currentColor; }
+
+      .more-dots {
+        display: grid;
+        gap: 1cqw;
+      }
+
+      .more-dots i {
+        width: .85cqw;
+        height: .85cqw;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .ticket-card {
+        position: relative;
+        width: 89cqw;
+        flex: 0 0 89cqw;
+        min-height: 159cqw;
+        margin: 0;
+        overflow: hidden;
+        border: .15cqw solid rgba(255,255,255,.13);
+        border-radius: 7cqw;
+        background:
+          radial-gradient(circle at 104% 0, rgba(255,255,255,.13), transparent 31%),
+          linear-gradient(155deg, #a91424 0%, #84101c 46%, #640a13 100%);
+        box-shadow: 0 2.3cqw 4.5cqw rgba(0,0,0,.37);
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+
+      .ticket-pagination {
+        display: flex;
+        min-height: 5cqw;
+        align-items: center;
+        justify-content: center;
+        gap: 2.2cqw;
+        margin-top: .2cqw;
+      }
+
+      .ticket-dot {
+        width: 1.8cqw;
+        height: 1.8cqw;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #77777b;
+        cursor: pointer;
+        transition: width .18s ease, border-radius .18s ease, background .18s ease;
+      }
+
+      .ticket-dot.active {
+        width: 5cqw;
+        border-radius: 2cqw;
+        background: #8ab4f8;
+      }
+
+      .ticket-watermark {
+        position: absolute;
+        top: 20cqw;
+        right: -13cqw;
+        width: 59cqw;
+        height: 76cqw;
+        object-fit: contain;
+        opacity: .055;
+        filter: brightness(0) invert(1);
+        transform: rotate(7deg);
+      }
+
+      .ticket-content {
+        position: relative;
+        z-index: 1;
+        padding: 5.6cqw 6cqw 7cqw;
+      }
+
+      .issuer {
+        display: flex;
+        min-height: 12.5cqw;
+        align-items: center;
+        gap: 3.6cqw;
+      }
+
+      .issuer-mark {
+        display: grid;
+        width: 12cqw;
+        height: 12cqw;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 .6cqw 1.2cqw rgba(0,0,0,.15);
+      }
+
+      .issuer-mark img {
+        width: 6.7cqw;
+        height: 8.7cqw;
+        object-fit: contain;
+      }
+
+      .issuer-copy strong,
+      .issuer-copy span { display: block; }
+
+      .issuer-copy strong { font-size: 4.1cqw; font-weight: 650; }
+      .issuer-copy span { margin-top: .55cqw; font-size: 2.8cqw; opacity: .8; }
+
+      .ticket-rule {
+        height: .15cqw;
+        margin: 4.7cqw 0 4.7cqw;
+        background: rgba(255,255,255,.24);
+      }
+
+      .venue-name {
+        margin: 0 0 1.7cqw;
+        font-size: 3.4cqw;
+        font-weight: 500;
+        letter-spacing: .01cqw;
+      }
+
+      .event-name {
+        max-width: 75cqw;
+        margin: 0;
+        font-size: 6.2cqw;
+        font-weight: 450;
+        line-height: 1.08;
+        letter-spacing: -.13cqw;
+      }
+
+      .date-time {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3cqw;
+        margin-top: 6cqw;
+      }
+
+      .field.right { text-align: right; }
+
+      .field-label {
+        display: block;
+        margin-bottom: 1.1cqw;
+        font-size: 3cqw;
+        color: rgba(255,255,255,.82);
+      }
+
+      .field-value {
+        display: block;
+        font-size: 4.05cqw;
+        font-weight: 600;
+        line-height: 1.18;
+      }
+
+      .seat-row {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr 1fr;
+        gap: 2cqw;
+        margin-top: 5cqw;
+      }
+
+      .qr-panel {
+        width: 54cqw;
+        margin: 7cqw auto 0;
+        padding: 4.2cqw 4.2cqw 3.4cqw;
+        border-radius: 4cqw;
+        background: #fff;
+      }
+
+      .qr-panel img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+      }
+
+      .scan-copy {
+        margin: 3.2cqw 0 0;
+        color: rgba(255,255,255,.84);
+        font-size: 2.8cqw;
+        text-align: center;
+      }
+
+      .barcode-value {
+        max-width: 67cqw;
+        margin: 1.4cqw auto 0;
+        overflow-wrap: anywhere;
+        color: rgba(255,255,255,.7);
+        font-family: Roboto Mono, monospace;
+        font-size: 2.05cqw;
+        line-height: 1.28;
+        text-align: center;
+      }
+
+      .ticket-info {
+        width: calc(100% - 8cqw);
+        margin: 6.5cqw auto 0;
+        padding: 4.8cqw 5.5cqw;
+        border-radius: 6cqw;
+        background: #252527;
+      }
+
+      .ticket-info h2 {
+        margin: 0 0 3.6cqw;
+        font-size: 4.1cqw;
+        font-weight: 600;
+      }
+
+      .info-line {
+        padding: 2.5cqw 0;
+        border-top: .15cqw solid rgba(255,255,255,.1);
+      }
+
+      .info-line:first-of-type { border-top: 0; }
+      .info-line span,
+      .info-line strong { display: block; }
+      .info-line span { margin-bottom: .7cqw; color: #bfc0c6; font-size: 2.8cqw; }
+      .info-line strong { font-size: 3.5cqw; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <main class="wallet" aria-label="Google Wallet screen recreation">
+      <header class="topbar">
+        <button class="wallet-mark" id="fullscreenToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+          <img src="assets/google-wallet-icon.png" alt="">
+        </button>
+        <div class="avatar" aria-label="Profile"><span>D</span></div>
+      </header>
+
+      <section class="payment-area" aria-label="Payment card">
+        <div class="back-card" aria-hidden="true"></div>
+        <article class="bank-card">
+          <img class="tangerine-logo" src="assets/tangerine.svg" alt="Tangerine Forward Banking">
+          <div class="bank-subtitle">Forward Banking</div>
+          <div class="last-four">••0933</div>
+          <div class="interac"><img src="assets/interac.svg" alt="Interac"></div>
+        </article>
+      </section>
+
+      <div class="tap-prompt">
+        <img class="contactless" src="assets/contactless.svg" alt="">
+        <span>Hold to reader</span>
+      </div>
+
+      <aside class="watch-banner">
+        <div class="watch-copy">
+          <p class="watch-title">Get ready to pay with your<br>watch</p>
+          <span class="watch-link">Add a payment card</span>
+        </div>
+        <div class="watch-art" aria-hidden="true"></div>
+        <span class="close" aria-hidden="true"></span>
+      </aside>
+
+      <section class="passes" aria-label="Passes">
+        <div class="left-column">
+          <button class="pass tfc-pass" id="openTicket" type="button" aria-label="Open Toronto FC versus New York City FC ticket">
+            <span class="tfc-mini-logo"><img src="assets/tfc-logo.png" alt=""></span>
+            <span class="tfc-mini-copy">
+              <strong>Toronto FC</strong>
+              <span>vs New York City FC</span>
+              <small>Aug 29 · BMO Field</small>
+            </span>
+          </button>
+          <article class="pass admit">
+            <div class="admit-logo">A</div>
+            <div class="admit-copy"><strong>AdmitONE</strong><b>Live</b><span>Max Fosh - Loo...</span></div>
+          </article>
+        </div>
+
+        <div class="right-column">
+          <article class="pass clipper">
+            <div class="clipper-card">
+              <img class="clipper-logo" src="assets/clipper.svg" alt="Clipper">
+              <div class="clipper-name"><small>ADULT</small></div>
+            </div>
+            <div class="balance">Balance<strong>-US$4.80</strong></div>
+            <div class="add-funds">+</div>
+          </article>
+
+          <article class="pass cathay">
+            <div class="cathay-logo"><img src="assets/cathay-icon.jpg" alt="Cathay Pacific"></div>
+            <div class="cathay-copy"><strong>Cathay Pacific</strong><span>Oneworld</span></div>
+          </article>
+        </div>
+      </section>
+
+      <nav class="bottom-actions" aria-label="Wallet actions">
+        <button class="view-more" type="button">View more</button>
+        <button class="add" type="button" aria-label="Add">+</button>
+      </nav>
+    </main>
+
+    <main class="ticket-screen" id="ticketScreen" aria-label="Toronto FC event ticket" hidden>
+      <header class="ticket-toolbar">
+        <button class="icon-button" id="closeTicket" type="button" aria-label="Back to Wallet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="More options">
+          <span class="more-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </header>
+
+      <div class="ticket-carousel" id="ticketCarousel" aria-label="Six Toronto FC tickets">
+      <article class="ticket-card" aria-label="Ticket 1 of 6, seat 16">
+        <img class="ticket-watermark" src="assets/tfc-logo.png" alt="">
+        <div class="ticket-content">
+          <div class="issuer">
+            <span class="issuer-mark"><img src="assets/tfc-logo.png" alt="Toronto FC crest"></span>
+            <span class="issuer-copy"><strong>Toronto FC</strong><span class="ticket-sequence">Ticket 1 of 6</span></span>
+          </div>
+
+          <div class="ticket-rule"></div>
+          <p class="venue-name">BMO Field · Toronto</p>
+          <h1 class="event-name">Toronto FC vs New York City FC</h1>
+
+          <div class="date-time">
+            <div class="field">
+              <span class="field-label">Date</span>
+              <strong class="field-value">Sat, Aug 29, 2026</strong>
+            </div>
+            <div class="field right">
+              <span class="field-label">Time</span>
+              <strong class="field-value">7:30 PM</strong>
+            </div>
+          </div>
+
+          <div class="ticket-rule"></div>
+          <div class="seat-row">
+            <div class="field">
+              <span class="field-label">Section</span>
+              <strong class="field-value">121</strong>
+            </div>
+            <div class="field right">
+              <span class="field-label">Row</span>
+              <strong class="field-value">8</strong>
+            </div>
+            <div class="field right">
+              <span class="field-label">Seat</span>
+              <strong class="field-value ticket-seat">16</strong>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <img src="assets/test-qr.svg" alt="QR code containing the word test repeated twenty times">
+          </div>
+          <p class="scan-copy">Scan for entry</p>
+          <p class="barcode-value">529041830026121016</p>
+        </div>
+      </article>
+      </div>
+
+      <nav class="ticket-pagination" id="ticketPagination" aria-label="Choose ticket"></nav>
+
+      <section class="ticket-info" aria-label="Ticket details">
+        <h2>Ticket details</h2>
+        <div class="info-line"><span>Venue</span><strong>BMO Field, 170 Princes' Blvd</strong></div>
+        <div class="info-line"><span>Entry</span><strong>Gate 3 · Opens 6:00 PM</strong></div>
+      </section>
+    </main>
+
+    <script>
+      const walletScreen = document.querySelector('.wallet');
+      const ticketScreen = document.getElementById('ticketScreen');
+      const fullscreenToggle = document.getElementById('fullscreenToggle');
+      const ticketCarousel = document.getElementById('ticketCarousel');
+      const ticketPagination = document.getElementById('ticketPagination');
+      const ticketSeats = [16, 17, 18, 19, 20, 21];
+      const ticketWords = ['test', 'product', 'toronto', 'fake', 'ticket', 'tfc'];
+      const ticketDisplayCodes = [
+        '529041830026121016',
+        '529041830026121017',
+        '529041830026121018',
+        '529041830026121019',
+        '529041830026121020',
+        '529041830026121021'
+      ];
+      const firstTicket = ticketCarousel.querySelector('.ticket-card');
+
+      ticketSeats.slice(1).forEach((seat, offset) => {
+        const index = offset + 1;
+        const ticket = firstTicket.cloneNode(true);
+        ticket.setAttribute('aria-label', `Ticket ${index + 1} of 6, seat ${seat}`);
+        ticket.querySelector('.ticket-sequence').textContent = `Ticket ${index + 1} of 6`;
+        ticket.querySelector('.ticket-seat').textContent = seat;
+        ticket.querySelector('.qr-panel img').src = `assets/${ticketWords[index]}-qr.svg`;
+        ticket.querySelector('.qr-panel img').alt = `QR code containing ${ticketWords[index]} repeated twenty times`;
+        ticket.querySelector('.barcode-value').textContent = ticketDisplayCodes[index];
+        ticketCarousel.appendChild(ticket);
+      });
+
+      const ticketCards = [...ticketCarousel.querySelectorAll('.ticket-card')];
+
+      ticketCards.forEach((ticket, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `ticket-dot${index === 0 ? ' active' : ''}`;
+        dot.setAttribute('aria-label', `View ticket ${index + 1}, seat ${ticketSeats[index]}`);
+        dot.addEventListener('click', () => {
+          ticketCarousel.scrollTo({
+            left: ticket.offsetLeft + ticket.offsetWidth / 2 - ticketCarousel.clientWidth / 2,
+            behavior: 'smooth'
+          });
+        });
+        ticketPagination.appendChild(dot);
+      });
+
+      const ticketDots = [...ticketPagination.querySelectorAll('.ticket-dot')];
+      let carouselFrame;
+
+      function currentFullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement;
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (currentFullscreenElement()) {
+            if (document.exitFullscreen) {
+              await document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            }
+            return;
+          }
+
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+          } else if (document.documentElement.webkitRequestFullscreen) {
+            document.documentElement.webkitRequestFullscreen();
+          }
+        } catch (error) {
+          console.warn('Fullscreen request was not accepted by this browser.', error);
+        }
+      }
+
+      function updateFullscreenLabel() {
+        const isFullscreen = Boolean(currentFullscreenElement());
+        fullscreenToggle.setAttribute('aria-label', isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen');
+        fullscreenToggle.title = isFullscreen ? 'Exit fullscreen' : 'Fullscreen';
+      }
+
+      fullscreenToggle.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', updateFullscreenLabel);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenLabel);
+
+      ticketCarousel.addEventListener('scroll', () => {
+        cancelAnimationFrame(carouselFrame);
+        carouselFrame = requestAnimationFrame(() => {
+          const start = ticketCards[0].offsetLeft;
+          let activeIndex = 0;
+          let nearestDistance = Infinity;
+
+          ticketCards.forEach((ticket, index) => {
+            const distance = Math.abs(ticket.offsetLeft - start - ticketCarousel.scrollLeft);
+            if (distance < nearestDistance) {
+              nearestDistance = distance;
+              activeIndex = index;
+            }
+          });
+
+          ticketDots.forEach((dot, index) => dot.classList.toggle('active', index === activeIndex));
+        });
+      }, { passive: true });
+
+      function showTicket() {
+        walletScreen.hidden = true;
+        ticketScreen.hidden = false;
+        ticketCarousel.scrollLeft = 0;
+        ticketDots.forEach((dot, index) => dot.classList.toggle('active', index === 0));
+        window.scrollTo(0, 0);
+        history.replaceState(null, '', '#ticket');
+      }
+
+      function showWallet() {
+        ticketScreen.hidden = true;
+        walletScreen.hidden = false;
+        window.scrollTo(0, 0);
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+
+      document.getElementById('openTicket').addEventListener('click', showTicket);
+      document.getElementById('closeTicket').addEventListener('click', showWallet);
+
+      if (location.hash === '#ticket') showTicket();
+    </script>
+  </body>
+</html>
